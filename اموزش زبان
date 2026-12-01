@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Master | سایت تازه ران است شرمنده بابت مشکلات
+   آکادمی زبان</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --bg:#000000;
+  --panel:#ffffff04;
+  --panel2:#13d0ff;
+  --primary:#15c9c0;
+  --gold:#bffd13;
+  --green:#000000;
+  --text:#ffffff;
+  --muted:#aab5cc;
+  --border:#2d3a56;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+button,textarea {font-family:inherit}
+button {cursor:pointer;border:0}
+
+header {
+  background:#10182b;
+  border-bottom:1px solid var(--border);
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  direction:ltr;
+  font-size:23px;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.logo span {color:white}
+.header-info {color:var(--muted);font-size:13px}
+
+.container {
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px;
+}
+
+.hero {
+  background:linear-gradient(120deg,#293b78,#151d39);
+  border:1px solid #40518c;
+  border-radius:22px;
+  padding:38px;
+  margin-bottom:30px;
+}
+
+.hero h1 {
+  font-size:clamp(27px,5vw,43px);
+  margin-bottom:12px;
+}
+
+.hero h1 span {color:var(--gold)}
+.hero p {color:#d1d9f0;line-height:2}
+
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  margin-top:25px;
+}
+
+.stats strong {
+  display:block;
+  color:var(--gold);
+  font-size:25px;
+}
+
+.section-title {
+  margin:35px 0 18px;
+  font-size:23px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+}
+
+.category {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  transition:.2s;
+  cursor:pointer;
+}
+
+.category:hover {
+  transform:translateY(-5px);
+  border-color:var(--primary);
+}
+
+.category .emoji {font-size:32px}
+.category h3 {color:var(--gold);margin:12px 0}
+.category p {font-size:13px;color:var(--muted);line-height:1.9}
+
+.lesson-area,.player,.quiz {display:none}
+
+.back {
+  background:var(--panel2);
+  color:white;
+  padding:11px 18px;
+  border-radius:9px;
+  margin-bottom:20px;
+}
+
+.lesson-heading {margin-bottom:20px}
+.lesson-heading h2 {color:var(--gold);font-size:27px}
+.lesson-heading p {color:var(--muted);margin-top:8px}
+
+.lesson-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+}
+
+.lesson-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:14px;
+}
+
+.lesson-card h3 {margin-bottom:10px}
+.lesson-card p {color:var(--muted);font-size:13px;margin-bottom:15px}
+
+.btn {
+  background:var(--primary);
+  color:white;
+  padding:12px 20px;
+  border-radius:9px;
+  font-size:14px;
+}
+
+.btn.secondary {background:var(--panel2)}
+.btn.sound {background:#21433f;color:var(--green)}
+.btn:disabled {opacity:.35;cursor:not-allowed}
+
+.completed {
+  color:var(--green);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.player,.quiz {
+  max-width:900px;
+  margin:30px auto;
+}
+
+.player-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.progress {
+  height:7px;
+  background:#27334c;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--green);
+  transition:.3s;
+}
+
+.slide {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  min-height:350px;
+}
+
+.slide h2 {
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.explanation {
+  color:#e0e5f5;
+  line-height:2.4;
+  white-space:pre-line;
+}
+
+.example {
+  direction:ltr;
+  text-align:left;
+  background:#0d1528;
+  border-right:4px solid var(--primary);
+  border-radius:10px;
+  padding:17px;
+  margin-top:22px;
+  line-height:2;
+}
+
+.example strong {color:var(--green);font-size:19px}
+.example small {color:var(--muted)}
+
+.slide-controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+
+.quiz {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px;
+}
+
+.quiz h2 {color:var(--gold);margin-bottom:15px}
+.question {margin:25px 0;border-bottom:1px solid var(--border);padding-bottom:20px}
+.question h3 {margin-bottom:14px;line-height:2}
+
+.option {
+  display:block;
+  background:var(--panel2);
+  padding:13px;
+  margin:8px 0;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.option:hover {background:#34446b}
+.option input {margin-left:10px;accent-color:var(--primary)}
+
+.result {
+  display:none;
+  text-align:center;
+  background:#142b2b;
+  padding:25px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+.result h2 {color:var(--green)}
+.result strong {font-size:40px}
+
+.translator {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px;
+  margin-top:40px;
+}
+
+.translator h2 {color:var(--gold);margin-bottom:10px}
+.translator p {color:var(--muted);line-height:2;margin-bottom:18px}
+
+textarea {
+  width:100%;
+  min-height:125px;
+  background:#0d1528;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:10px;
+  padding:15px;
+  resize:vertical;
+  font-size:16px;
+  outline:none;
+}
+
+textarea:focus {border-color:var(--primary)}
+
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:13px;
+}
+
+.tools button {
+  background:var(--primary);
+  color:white;
+  padding:12px 18px;
+  border-radius:9px;
+}
+
+.translation-result {
+  display:none;
+  margin-top:22px;
+  background:#0d1528;
+  padding:20px;
+  border-radius:12px;
+  border-right:4px solid var(--green);
+  direction:ltr;
+  text-align:left;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+
+.translation-result strong {color:var(--green)}
+
+footer {
+  text-align:center;
+  color:#8490a8;
+  padding:35px;
+  border-top:1px solid var(--border);
+  margin-top:60px;
+}
+
+@media(max-width:600px) {
+  header {padding:15px}
+  .header-info {font-size:10px}
+  .hero {padding:23px}
+  .slide {padding:20px}
+  .slide-controls button {flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GRAMMAR <span>MASTER</span></div>
+  <div class="header-info">آکادمی آموزش زبان انگلیسی/سازنده امیر حسین مساعدی </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>زبان انگلیسی را <span>حرفه‌ای</span> یاد بگیر!</h1>
+  <p>
+   دوستدارید زبان یاد بگیرید مااینجاییم. آموزش گرامر انگلیسی از پایه تا پیشرفته  
+     همراه با مثال، ترجمه، تلفظ صوتی و آزمون.سایت تازه ران است شرمنده بابات مشکلات ممنون 
+  </p>
+
+  <div class="stats">
+    <div><strong id="totalLessons">0</strong> درس آموزشی</div>
+    <div><strong id="completedCount">0</strong> درس تکمیل‌شده</div>
+    <div><strong id="bestScore">0%</strong> بهترین نمره</div>
+  </div>
+</section>
+
+<section id="mainArea">
+  <h2 class="section-title">📚 دسته‌بندی آموزش‌ها</h2>
+  <div class="categories" id="categories"></div>
+
+  <section class="translator">
+    <h2>🌍 مترجم فارسی به انگلیسی درپی تعمیر هستیم ممنون از شکیبایی شما</h2>
+    <p>متن فارسی خودت را وارد کن تا ترجمه انگلیسی آن را دریافت کنی.</p>
+
+    <textarea id="translateInput" placeholder="مثلاً: من هر روز انگلیسی می‌خوانم..."></textarea>
+
+    <div class="tools">
+      <button onclick="translateText()" id="translateButton">ترجمه کن در پی تعمیر ✨</button>
+      <button onclick="clearTranslation()">پاک کردن</button>
+    </div>
+
+    <div class="translation-result" id="translationResult">
+      <strong>English Translation:</strong>
+      <p id="translatedText"></p>
+      <div class="tools">
+        <button onclick="speakTranslation()">🔊 شنیدن ترجمه</button>
+        <button onclick="copyTranslation()">کپی ترجمه</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="lesson-area" id="lessonArea">
+  <button class="back" onclick="backToHome()">← بازگشت</button>
+  <div class="lesson-heading">
+    <h2 id="categoryTitle"></h2>
+    <p id="categoryDescription"></p>
+  </div>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<section class="player" id="player">
+  <button class="back" onclick="backToLessons()">← بازگشت به درس‌ها</button>
+
+  <div class="player-top">
+    <span id="lessonName"></span>
+    <span id="slideNumber"></span>
+  </div>
+
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <div class="slide">
+    <h2 id="slideTitle"></h2>
+    <div class="explanation" id="slideExplanation"></div>
+
+    <div class="example">
+      <strong id="exampleEnglish"></strong>
+      <br>
+      <small id="examplePersian"></small>
+    </div>
+
+    <div class="tools">
+      <button class="btn sound" onclick="speakCurrent()">🔊 تلفظ انگلیسی</button>
+      <button class="btn secondary" onclick="speakPersian()">🔊  شنیدن فارسی در حال تعمیر</button>
+    </div>
+  </div>
+
+  <div class="slide-controls">
+    <button class="btn secondary" id="prevBtn" onclick="previousSlide()">→ قبلی</button>
+    <button class="btn" id="nextBtn" onclick="nextSlide()">بعدی ←</button>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <h2>📝 آزمون پایان درس</h2>
+  <p style="color:var(--muted)">به سوالات پاسخ بده و نتیجه خودت را ببین.</p>
+
+  <form id="quizForm">
+    <div id="questions"></div>
+    <button class="btn" type="submit">ثبت پاسخ‌ها و مشاهده نتیجه</button>
+  </form>
+
+  <div class="result" id="result">
+    <h2>نتیجه آزمون</h2>
+    <strong id="score"></strong>
+    <p id="resultText"></p>
+    <button class="btn" style="margin-top:20px" onclick="backToLessons()">بازگشت به درس‌ها</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  GRAMMAR MASTER © 2026
+  <br>
+  یادگیری امروز، موفقیت فردا
+</footer>
+
+<script>
+const data = [
+{
+ category:"زمان‌ها (Tenses)",
+ icon:"⏳",
+ description:"یادگیری زمان‌های مختلف در زبان انگلیسی",
+ lessons:[
+ {
+  title:"Present Simple - حال ساده",
+  slides:[
+   ["معرفی حال ساده",
+    "برای عادت‌ها، کارهای تکراری، برنامه‌های ثابت و حقایق از حال ساده استفاده می‌کنیم.\n\nکلمات نشانه:\nAlways = همیشه\nUsually = معمولاً\nOften = اغلب\nEvery day = هر روز",
+    "I play basketball every day.",
+    "من هر روز بسکتبال بازی می‌کنم."],
+   ["ساختار مثبت",
+    "ساختار:\nSubject + Base Verb\n\nبرای I / You / We / They فعل ساده می‌آید.\nبرای He / She / It معمولاً s یا es اضافه می‌شود.",
+    "She watches television.",
+    "او تلویزیون تماشا می‌کند."],
+   ["ساختار منفی",
+    "برای منفی کردن از Don't و Doesn't استفاده می‌کنیم.\n\nI / You / We / They + Don't + Verb\nHe / She / It + Doesn't + Verb\n\nبعد از Doesn't فعل ساده می‌آید.",
+    "He doesn't play football.",
+    "او فوتبال بازی نمی‌کند."],
+   ["ساختار سوالی",
+    "Do برای I / You / We / They\nDoes برای He / She / It\n\nDo you play?\nDoes she work?",
+    "Does she speak English?",
+    "آیا او انگلیسی صحبت می‌کند؟"]
+  ],
+  quiz:[
+   ["She ___ English every day.",["study","studies","studying","studied"],1],
+   ["I ___ like coffee.",["doesn't","am not","don't","isn't"],2],
+   ["___ he play tennis?",["Do","Does","Is","Are"],1],
+   ["He doesn't ___ football.",["plays","playing","play","played"],2]
+  ]
+ },
+ {
+  title:"Present Continuous - حال استمراری",
+  slides:[
+   ["معرفی حال استمراری",
+    "برای کارهایی که همین الان در حال انجام هستند استفاده می‌شود.\n\nNow = اکنون\nRight now = همین الان\nAt the moment = در این لحظه",
+    "I am studying English now.",
+    "من الان در حال مطالعه انگلیسی هستم."],
+   ["ساختار مثبت",
+    "Subject + Am / Is / Are + Verb-ing\n\nI → Am\nHe / She / It → Is\nYou / We / They → Are",
+    "She is reading a book.",
+    "او در حال خواندن یک کتاب است."],
+   ["قوانین ING",
+    "معمولاً ing اضافه می‌کنیم.\nWork → Working\n\nاگر فعل به e ساکت ختم شود، e حذف می‌شود.\nWrite → Writing\n\nدر برخی افعال کوتاه حرف آخر دو برابر می‌شود.\nRun → Running",
+    "They are running.",
+    "آن‌ها در حال دویدن هستند."],
+   ["منفی و سوالی",
+    "منفی:\nSubject + Am / Is / Are + Not + Verb-ing\n\nسوالی:\nAm / Is / Are + Subject + Verb-ing?",
+    "Are you watching TV?",
+    "آیا داری تلویزیون تماشا می‌کنی؟"]
+  ],
+  quiz:[
+   ["I ___ playing football now.",["am","is","are","be"],0],
+   ["She is ___ a book.",["read","reads","reading","readed"],2],
+   ["___ they sleeping?",["Is","Am","Are","Do"],2],
+   ["Write + ing =",["Writeing","Writing","Writting","Writes"],1]
+  ]
+ },
+ {
+  title:"Past Simple - گذشته ساده",
+  slides:[
+   ["معرفی گذشته ساده",
+    "برای کارهایی استفاده می‌شود که در گذشته اتفاق افتاده‌اند و تمام شده‌اند.\n\nYesterday = دیروز\nLast night = دیشب\nLast week = هفته گذشته\nAgo = پیش",
+    "I watched a movie yesterday.",
+    "من دیروز یک فیلم تماشا کردم."],
+   ["ساختار مثبت",
+    "ساختار:\nSubject + Past Verb\n\nافعال باقاعده معمولاً ed می‌گیرند.\nPlay → Played\n\nافعال بی‌قاعده شکل دوم مخصوص دارند.\nGo → Went",
+    "She went to school.",
+    "او به مدرسه رفت."],
+   ["ساختار منفی",
+    "ساختار:\nSubject + Didn't + Base Verb\n\nبعد از Didn't همیشه فعل ساده می‌آید.\n\nدرست: I didn't go.\nغلط: I didn't went.",
+    "I didn't watch television.",
+    "من تلویزیون تماشا نکردم."],
+   ["ساختار سوالی",
+    "ساختار:\nDid + Subject + Base Verb?\n\nDid you study?\nDid she call you?",
+    "Did you see him yesterday?",
+    "آیا دیروز او را دیدی؟"]
+  ],
+  quiz:[
+   ["I ___ football yesterday.",["play","played","playing","plays"],1],
+   ["She didn't ___ home.",["went","goes","go","going"],2],
+   ["___ you watch TV?",["Do","Does","Did","Are"],2],
+   ["Study in past simple becomes:",["Studyed","Studied","Studies","Studying"],1]
+  ]
+ },
+ {
+  title:"Future Simple - آینده ساده",
+  slides:[
+   ["معرفی آینده ساده",
+    "برای صحبت درباره آینده استفاده می‌شود.\n\nTomorrow = فردا\nNext week = هفته آینده\nSoon = به‌زودی\nLater = بعداً",
+    "I will travel tomorrow.",
+    "من فردا سفر خواهم کرد."],
+   ["ساختار مثبت",
+    "ساختار:\nSubject + Will + Base Verb\n\nWill برای تمام فاعل‌ها یکسان است.",
+    "She will become a doctor.",
+    "او پزشک خواهد شد."],
+   ["ساختار منفی",
+    "ساختار:\nSubject + Will Not + Verb\n\nWill not به شکل Won't هم نوشته می‌شود.",
+    "I won't forget you.",
+    "من تو را فراموش نخواهم کرد."],
+   ["ساختار سوالی",
+    "ساختار:\nWill + Subject + Base Verb?\n\nWill you come?\nWill they play?",
+    "Will you help me?",
+    "آیا به من کمک خواهی کرد؟"]
+  ],
+  quiz:[
+   ["I ___ call you tomorrow.",["will","did","am","has"],0],
+   ["She won't ___ late.",["comes","coming","come","came"],2],
+   ["___ you join us?",["Do","Will","Are","Does"],1],
+   ["Will not short form is:",["Wont","Won't","Willn't","Wills"],1]
+  ]
+ }
+ ]
+},
+{
+ category:"افعال و قواعد پایه",
+ icon:"⚡",
+ description:"شناخت افعال و ساختارهای اصلی جمله",
+ lessons:[
+ {
+  title:"Verb To Be - فعل بودن",
+  slides:[
+   ["معرفی فعل To Be",
+    "فعل To Be یکی از مهم‌ترین افعال انگلیسی است.\n\nدر زمان حال سه شکل دارد:\nAm\nIs\nAre\n\nبرای معرفی، توصیف، احساسات و مکان استفاده می‌شود.",
+    "I am a student.",
+    "من دانش‌آموز هستم."],
+   ["کاربرد Am / Is / Are",
+    "I با Am می‌آید.\nHe / She / It با Is می‌آیند.\nYou / We / They با Are می‌آیند.",
+    "They are my friends.",
+    "آن‌ها دوستان من هستند."],
+   ["ساختار منفی",
+    "برای منفی کردن بعد از فعل To Be کلمه Not قرار می‌دهیم.\n\nAm not\nIs not = Isn't\nAre not = Aren't",
+    "She is not angry.",
+    "او عصبانی نیست."],
+   ["ساختار سوالی",
+    "برای سوالی کردن، فعل To Be را به ابتدای جمله می‌بریم.\n\nAm I ...?\nIs he ...?\nAre they ...?",
+    "Are you ready?",
+    "آیا آماده‌ای؟"],
+   ["فعل To Be در گذشته",
+    "Am و Is در گذشته به Was تبدیل می‌شوند.\nWere برای You / We / They استفاده می‌شود.\n\nI was happy.\nShe was at school.\nThey were tired.\n\nمنفی: Wasn't / Weren't",
+    "We were at home yesterday.",
+    "ما دیروز در خانه بودیم."]
+  ],
+  quiz:[
+   ["I ___ happy.",["is","are","am","be"],2],
+   ["They ___ students.",["is","am","are","be"],2],
+   ["___ she a teacher?",["Are","Am","Is","Do"],2],
+   ["He ___ tired yesterday.",["were","was","is","are"],1]
+  ]
+ },
+ {
+  title:"Modal Verbs - افعال وجهی",
+  slides:[
+   ["معرفی افعال وجهی",
+    "افعال وجهی برای بیان توانایی، احتمال، اجازه، اجبار و توصیه استفاده می‌شوند.\n\nCan = توانستن\nCould = توانستن در گذشته یا درخواست مودبانه\nMay = اجازه یا احتمال\nMust = الزام\nShould = توصیه",
+    "I can swim.",
+    "من می‌توانم شنا کنم."],
+   ["قانون اصلی",
+    "ساختار:\nSubject + Modal + Base Verb\n\nبعد از فعل وجهی، فعل اصلی ساده می‌آید.\n\nدرست: She can speak.\nغلط: She can speaks.",
+    "She can speak English.",
+    "او می‌تواند انگلیسی صحبت کند."],
+   ["Must و Should",
+    "Must برای الزام استفاده می‌شود.\nShould برای توصیه و پیشنهاد کاربرد دارد.\n\nMustn't یعنی ممنوع است.\nDon't have to یعنی لازم نیست.",
+    "You should practice every day.",
+    "بهتر است هر روز تمرین کنی."]
+  ],
+  quiz:[
+   ["You ___ study harder.",["should","are","does","has"],0],
+   ["He can ___ fast.",["runs","running","run","ran"],2],
+   ["You ___ wear a seatbelt.",["must","is","does","has"],0],
+   ["Which means prohibition?",["Must","Mustn't","Should","Can"],1]
+  ]
+ },
+ {
+  title:"Passive Voice - مجهول",
+  slides:[
+   ["معرفی جمله مجهول",
+    "در جمله معلوم، فاعل انجام‌دهنده کار مهم است.\n\nدر جمله مجهول، تمرکز روی چیزی است که عمل روی آن انجام شده است.\n\nActive: Someone cleaned the room.\nPassive: The room was cleaned.",
+    "The room was cleaned.",
+    "اتاق تمیز شد."],
+   ["ساختار اصلی مجهول",
+    "ساختار عمومی:\nSubject + Be + Past Participle (V3)\n\nWrite → Written\nEat → Eaten\nMake → Made",
+    "The cake is made by Sara.",
+    "کیک توسط سارا درست می‌شود."],
+   ["مجهول در زمان‌های مختلف",
+    "حال ساده: Am / Is / Are + V3\nگذشته ساده: Was / Were + V3\nآینده: Will Be + V3\nحال کامل: Has / Have Been + V3",
+    "The letter was written yesterday.",
+    "نامه دیروز نوشته شد."]
+  ],
+  quiz:[
+   ["The book ___ written by him.",["is","was","were","be"],1],
+   ["English ___ spoken here.",["is","are","were","be"],0],
+   ["The car was ___.",["repair","repaired","repairing","repairs"],1],
+   ["Passive of make uses:",["V1","V2","V3","ing"],2]
+  ]
+ }
+ ]
+},
+{
+ category:"اسم، ضمیر و صفت",
+ icon:"🔤",
+ description:"یادگیری اجزای مهم جمله",
+ lessons:[
+ {
+  title:"Nouns - اسم‌ها",
+  slides:[
+   ["اسم چیست؟",
+    "اسم کلمه‌ای است که نام انسان، مکان، اشیا، حیوانات و مفاهیم را بیان می‌کند.\n\nPerson = شخص\nCity = شهر\nBook = کتاب\nDog = سگ",
+    "Ali has a book.",
+    "علی یک کتاب دارد."],
+   ["اسم خاص و عام",
+    "Common Noun = اسم عام\nبرای نام‌گذاری عمومی.\n\nProper Noun = اسم خاص\nبرای نام مشخص یک شخص یا مکان.\n\nاسم خاص با حرف بزرگ شروع می‌شود.",
+    "I live in Iran.",
+    "من در ایران زندگی می‌کنم."],
+   ["اسم قابل شمارش و غیرقابل شمارش",
+    "Countable Nouns: اسم‌هایی که می‌توان شمرد.\nOne book / Two books\n\nUncountable Nouns: اسم‌هایی که معمولاً به شکل واحد شمرده نمی‌شوند.\nWater, Milk, Information",
+    "I need some information.",
+    "من به مقداری اطلاعات نیاز دارم."]
+  ],
+  quiz:[
+   ["Which is a noun?",["Run","Beautiful","Teacher","Quickly"],2],
+   ["Plural of book is:",["Bookes","Books","Bookies","Book"],1],
+   ["Which is a proper noun?",["City","London","School","Boy"],1],
+   ["Child plural is:",["Childs","Childes","Children","Childrens"],2]
+  ]
+ },
+ {
+  title:"Pronouns - ضمایر",
+  slides:[
+   ["ضمیر چیست؟",
+    "ضمیر کلمه‌ای است که به جای اسم استفاده می‌شود تا از تکرار اسم جلوگیری کند.\n\nAli is a student.\nHe is smart.\n\nHe به جای Ali آمده است.",
+    "Ali is my friend. He is kind.",
+    "علی دوست من است. او مهربان است."],
+   ["ضمیرهای فاعلی",
+    "I = من\nYou = تو / شما\nHe = او (مذکر)\nShe = او (مونث)\nIt = آن\nWe = ما\nThey = آن‌ها",
+    "They are students.",
+    "آن‌ها دانش‌آموز هستند."],
+   ["ضمیرهای مفعولی",
+    "Me = مرا / به من\nYou = تو را\nHim = او را (مذکر)\nHer = او را (مونث)\nUs = ما را\nThem = آن‌ها را",
+    "She knows me.",
+    "او من را می‌شناسد."]
+  ],
+  quiz:[
+   ["___ am a student.",["He","I","They","She"],1],
+   ["Ali is my friend. ___ is kind.",["He","We","It","They"],0],
+   ["She knows ___.",["I","he","me","we"],2],
+   ["We means:",["آن‌ها","شما","ما","او"],2]
+  ]
+ },
+ {
+  title:"Adjectives - صفت‌ها",
+  slides:[
+   ["صفت چیست؟",
+    "صفت کلمه‌ای است که ویژگی یا حالت یک اسم را توضیح می‌دهد.\n\nBeautiful = زیبا\nBig = بزرگ\nSmall = کوچک\nHappy = خوشحال",
+    "She has a beautiful bag.",
+    "او یک کیف زیبا دارد."],
+   ["جایگاه صفت",
+    "در انگلیسی صفت معمولاً قبل از اسم قرار می‌گیرد.\n\nA big house\nA beautiful flower\n\nصفت بعد از فعل To Be نیز می‌آید.",
+    "The weather is cold.",
+    "هوا سرد است."],
+   ["مقایسه صفات",
+    "برای مقایسه دو چیز از Comparative استفاده می‌کنیم.\n\nTall → Taller\nSmall → Smaller\n\nبرای برترین حالت از Superlative استفاده می‌کنیم.\n\nTall → The tallest",
+    "Ali is taller than Reza.",
+    "علی از رضا قدبلندتر است."]
+  ],
+  quiz:[
+   ["Which is an adjective?",["Quickly","Beautiful","Run","Teacher"],1],
+   ["A ___ house.",["beautiful","beautifully","beauty","beautify"],0],
+   ["Tall comparative is:",["Tallest","Taller","More tall","Tall"],1],
+   ["Cold is a:",["Noun","Verb","Adjective","Pronoun"],2]
+  ]
+ }
+ ]
+}
+];
+
+let currentCategory = 0;
+let currentLesson = 0;
+let currentSlide = 0;
+let lastTranslation = "";
+
+const $ = id => document.getElementById(id);
+
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem("gm_completed") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveCompleted(key) {
+  const list = getCompleted();
+  if (!list.includes(key)) list.push(key);
+  localStorage.setItem("gm_completed", JSON.stringify(list));
+  updateStats();
+}
+
+function updateStats() {
+  const total = data.reduce((n,c)=>n+c.lessons.length,0);
+  $("totalLessons").textContent = total;
+  $("completedCount").textContent = getCompleted().length;
+  $("bestScore").textContent = localStorage.getItem("gm_best") || "0%";
+}
+
+function showCategories() {
+  $("categories").innerHTML = data.map((cat,i)=>`
+    <div class="category" onclick="openCategory(${i})">
+      <div class="emoji">${cat.icon}</div>
+      <h3>${cat.category}</h3>
+      <p>${cat.description}</p>
+      <small>${cat.lessons.length} درس آموزشی</small>
+    </div>
+  `).join("");
+}
+
+function openCategory(index) {
+  currentCategory = index;
+  const cat = data[index];
+
+  $("mainArea").style.display = "none";
+  $("lessonArea").style.display = "block";
+  $("categoryTitle").textContent = cat.category;
+  $("categoryDescription").textContent = cat.description;
+
+  $("lessonList").innerHTML = cat.lessons.map((lesson,i)=>{
+    const key = `${index}-${i}`;
+    const done = getCompleted().includes(key);
+    return `
+      <div class="lesson-card">
+        <h3>${lesson.title}</h3>
+        <p>${lesson.slides.length} بخش آموزشی و ${lesson.quiz.length} سوال آزمون</p>
+        <button class="btn" onclick="startLesson(${i})">شروع درس</button>
+        ${done ? '<div class="completed">✓ تکمیل شده</div>' : ''}
+      </div>
+    `;
+  }).join("");
+}
+
+function startLesson(index) {
+  currentLesson = index;
+  currentSlide = 0;
+
+  $("lessonArea").style.display = "none";
+  $("player").style.display = "block";
+  $("quiz").style.display = "none";
+
+  $("lessonName").textContent = data[currentCategory].lessons[index].title;
+  renderSlide();
+}
+
+function renderSlide() {
+  const slides = data[currentCategory].lessons[currentLesson].slides;
+  const slide = slides[currentSlide];
+
+  $("slideTitle").textContent = slide[0];
+  $("slideExplanation").textContent = slide[1];
+  $("exampleEnglish").textContent = slide[2];
+  $("examplePersian").textContent = slide[3];
+
+  $("slideNumber").textContent = `بخش ${currentSlide+1} از ${slides.length}`;
+  $("progressBar").style.width = `${((currentSlide+1)/slides.length)*100}%`;
+
+  $("prevBtn").disabled = currentSlide === 0;
+  $("nextBtn").textContent = currentSlide === slides.length-1 ? "رفتن به آزمون ←" : "بخش بعدی ←";
+}
+
+function nextSlide() {
+  const slides = data[currentCategory].lessons[currentLesson].slides;
+
+  if (currentSlide < slides.length-1) {
+    currentSlide++;
+    renderSlide();
+  } else {
+    showQuiz();
+  }
+}
+
+function previousSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    renderSlide();
+  }
+}
+
+function showQuiz() {
+  $("player").style.display = "none";
+  $("quiz").style.display = "block";
+  $("result").style.display = "none";
+  $("quizForm").style.display = "block";
+
+  const questions = data[currentCategory].lessons[currentLesson].quiz;
+
+  $("questions").innerHTML = questions.map((q,i)=>`
+    <div class="question">
+      <h3>${i+1}. ${q[0]}</h3>
+      ${q[1].map((option,j)=>`
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          ${option}
+        </label>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+$("quizForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const questions = data[currentCategory].lessons[currentLesson].quiz;
+  let correct = 0;
+
+  questions.forEach((q,i)=>{
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if (answer && Number(answer.value) === q[2]) correct++;
+  });
+
+  const percent = Math.round(correct/questions.length*100);
+
+  $("quizForm").style.display = "none";
+  $("result").style.display = "block";
+  $("score").textContent = `${percent}%`;
+
+  $("resultText").textContent =
+    `${correct} پاسخ درست از ${questions.length} سوال`;
+
+  const oldBest = Number((localStorage.getItem("gm_best") || "0").replace("%",""));
+  if (percent > oldBest) {
+    localStorage.setItem("gm_best", percent+"%");
+  }
+
+  if (percent >= 60) {
+    saveCompleted(`${currentCategory}-${currentLesson}`);
+    $("resultText").textContent += " — آفرین! درس را با موفقیت گذراندی.";
+  } else {
+    $("resultText").textContent += " — برای یادگیری بهتر، درس را دوباره مرور کن.";
+  }
+
+  updateStats();
+});
+
+function backToHome() {
+  $("mainArea").style.display = "block";
+  $("lessonArea").style.display = "none";
+  $("player").style.display = "none";
+  $("quiz").style.display = "none";
+}
+
+function backToLessons() {
+  $("player").style.display = "none";
+  $("quiz").style.display = "none";
+  $("lessonArea").style.display = "block";
+  openCategory(currentCategory);
+}
+
+function speak(text,lang) {
+  if (!("speechSynthesis" in window)) {
+    alert("مرورگر شما از قابلیت تلفظ پشتیبانی نمی‌کند.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  utterance.rate = 0.85;
+  speechSynthesis.speak(utterance);
+}
+
+function speakCurrent() {
+  const slide = data[currentCategory].lessons[currentLesson].slides[currentSlide];
+  speak(slide[2],"en-US");
+}
+
+function speakPersian() {
+  const slide = data[currentCategory].lessons[currentLesson].slides[currentSlide];
+  speak(slide[3],"fa-IR");
+}
+
+async function translateText() {
+  const input = $("translateInput").value.trim();
+  if (!input) {
+    alert("لطفاً ابتدا متن فارسی را وارد کن.");
+    return;
+  }
+
+  const button = $("translateButton");
+  button.disabled = true;
+  button.textContent = "در حال ترجمه...";
+
+  try {
+    const url = "https://api.mymemory.translated.net/get?q="
+      + encodeURIComponent(input)
+      + "&langpair=fa|en";
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("خطا در ارتباط");
+
+    const result = await response.json();
+
+    if (result.responseStatus !== 200) {
+      throw new Error(result.responseDetails || "ترجمه انجام نشد");
+    }
+
+    lastTranslation = result.responseData.translatedText;
+
+    $("translatedText").textContent = lastTranslation;
+    $("translationResult").style.display = "block";
+  } catch(error) {
+    alert("ترجمه انجام نشد. اتصال اینترنت را بررسی کن و دوباره امتحان کن.");
+    console.error(error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "ترجمه کن ✨";
+  }
+}
+
+function clearTranslation() {
+  $("translateInput").value = "";
+  $("translatedText").textContent = "";
+  $("translationResult").style.display = "none";
+  lastTranslation = "";
+}
+
+function speakTranslation() {
+  if (lastTranslation) speak(lastTranslation,"en-US");
+}
+
+function copyTranslation() {
+  if (!lastTranslation) return;
+
+  navigator.clipboard.writeText(lastTranslation)
+    .then(()=>alert("ترجمه کپی شد."))
+    .catch(()=>alert("کپی انجام نشد؛ متن را دستی انتخاب کن."));
+}
+
+showCategories();
+updateStats();
+</script>
+
+</body>
+</html>
+/  خوشحالیم که مارا انتخاب کردید
+/  یادگیری شما موفقیت ماست
+DECEMBER 01 2026 اخرین نسخه
